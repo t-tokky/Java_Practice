@@ -30,11 +30,6 @@ public class SettingsServiceImpl implements SettingsService{
             settingMapper.insert(setting);
         }
     };
-
-    @Override 
-    public List<NotificationSetting> selectByUserId(Integer userId) {
-        return settingMapper.selectByUserId(userId);
-    };
     
     @Override 
     public NotificationSetting selectById(Integer id) {
@@ -46,7 +41,6 @@ public class SettingsServiceImpl implements SettingsService{
         settingMapper.delete(id);
     };
 
-    // 全ユーザーのアクティブな設定を取得
     @Override 
     public List<NotificationSetting> selectActiveSettings() {
         return settingMapper.selectActiveSettings();

@@ -8,38 +8,32 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import com.portfolio.qiita_summary_notifier.form.RegisterForm;
 import com.portfolio.qiita_summary_notifier.security.CustomUserDetails;
 
-/**memo: このクラスの説明
- * このクラスはページ管理(htmlの切り替え)のみで使う
- * 画面を切り替えないものはNotificatinoApiControllerで作る
- */
 @Controller 
 public class PageController {   
 
     @GetMapping("/")
-    public String top() {
+    public String showTop() {
         return "index";
     }
-    
 
     @GetMapping ("/demo")
-    public String demo() {
+    public String showDemo() {
         return "demo-notification";
     }
 
     @GetMapping("/qa")
-    public String help() {
+    public String showHelp() {
         return "qa";
     }
     
     @GetMapping("/terms")
-    public String terms() {
+    public String showTerms() {
         return "terms";
-    }
-    
+    } 
 
     @GetMapping("/login")
     public String showLogin(@AuthenticationPrincipal CustomUserDetails loginUser) {
-        // ログイン済みならdetailに飛ばす
+        // ログイン済みユーザーに2重にログインをさせない
         if (loginUser != null) {
             return "redirect:/settings/detail";
         }
